@@ -2587,6 +2587,47 @@
                 padding-top: 60px
             }
         }
+        .more-wrap {
+                text-align: center;
+                margin: 56px 0;
+                position: relative;
+                z-index: 5
+            }
+
+            a.more-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 16px;
+                height: 50px;
+                padding: 0 34px;
+                border-radius: 99px;
+                background: #a3f23b;
+                color: #1a1d14;
+                font: 500 1.2rem Urbanist, sans-serif;
+                text-decoration: none;
+                box-shadow: 0 0 0 11px #a3f23b38;
+                animation: morePulse 2s ease-in-out infinite;
+                transition: translate .3s
+            }
+
+            a.more-btn span {
+                transition: translate .3s
+            }
+
+            a.more-btn:hover {
+                translate: 0 -4px
+            }
+
+            a.more-btn:hover span {
+                translate: 6px 0
+            }
+
+            @keyframes morePulse {
+                50% {
+                    box-shadow: 0 0 0 17px #a3f23b1f
+                }
+            }
+
     </style>
     <script>(function () { var r = document.documentElement, t = 'dark'; try { t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark' } catch (e) { } r.setAttribute('data-theme', t); r.classList.add('loading') })()</script>
 </head>
@@ -2756,6 +2797,9 @@
                 </div>
             </div>
             <span class="chip">Seen Recent Works</span><span class="ic">✦</span>
+        </div>
+        <div class="more-wrap">
+            <a href="designs.html" class="more-btn"><span>→</span> Show more designs</a>
         </div>
     </div>
 
