@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>All Designs — Vansh</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Urbanist:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+* { box-sizing: border-box; margin: 0; padding: 0 }
+html { scroll-behavior: smooth }
+body { background: #0e100b; color: #f4f6ec; font: 16px/1.5 Urbanist, system-ui, sans-serif }
+body:has(.view:popover-open) { overflow: hidden }
+[popover] { margin: 0 }
+a { color: inherit; text-decoration: none }
+.w { width: min(880px, 100% - 32px); margin: auto }
+.h { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; text-align: center; line-height: 1.1 }
+h1 { font-size: clamp(2.4rem, 6vw, 3.4rem); margin-top: 28px }
+.sub { text-align: center; color: #b9bdae; max-width: 60ch; margin: 8px auto 0 }
+header { display: flex; justify-content: space-between; padding-top: 18px }
+.pill { border: 0; border-radius: 99px; padding: 8px 18px; background: #1a1d14; color: #f4f6ec; font: 600 .9rem Urbanist, sans-serif; cursor: pointer }
+.lime { background: #a3f23b; color: #111 }
+.btn { display: table; margin: 16px auto 0; padding: 11px 24px; border-radius: 99px; border: 1px solid #2c3022; box-shadow: 0 -6px 18px -8px #a3f23b; font-weight: 600 }
+
+/* carousel */
+.stage { position: relative; height: clamp(220px, 32vw, 340px); overflow: hidden; background: radial-gradient(ellipse 30% 55%, #a3f23b55, transparent) }
+.card { position: absolute; left: 50%; top: 18%; width: clamp(105px, 15vw, 180px); aspect-ratio: 3/4; border-radius: 14px; overflow: hidden; background: #1a1d14 }
+.card img, .card i { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.card i img { filter: grayscale(1) contrast(1.3) }
+.card i::after { content: ""; position: absolute; inset: 0; background: radial-gradient(#0009 1px, transparent 1.5px) 0 0/4px 4px }
+.line { position: absolute; left: calc(50% - 1px); top: 14%; bottom: 14%; width: 3px; background: #dfffa8; box-shadow: 0 0 18px 6px #a3f23b; z-index: 2 }
+.feat { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 20px; text-align: center; margin: 8px auto 36px }
+.feat h3 { font-size: 1.05rem }
+.feat p { color: #b9bdae; font-size: .88rem }
+
+.intro { padding-top: 24px; scroll-margin-top: 16px }
+.intro h2 { font-size: clamp(2rem, 5vw, 3rem) }
+
+/* bigger scanner on mobile */
+@media (max-width: 600px) {
+  .stage { height: 300px }
+  .card { width: 150px }
+}
+
+/* folders */
+.folders { width: min(900px, 100% - 32px); margin: auto; padding: 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 48px 40px }
+.folder { border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; width: 100%; max-width: 400px; margin: auto }
+.art { display: block; position: relative; aspect-ratio: 4/3; perspective: 900px }
+.back-panel { position: absolute; inset: 9% 0 0; background: #3d5a1c; border-radius: 0 18px 22px 22px }
+.back-panel::before { content: ""; position: absolute; left: 0; bottom: 100%; width: 44%; height: 11%; background: inherit; border-radius: 16px 16px 0 0 }
+.back-panel::after { content: ""; position: absolute; left: 44%; bottom: 100%; width: 20px; height: 20px; background: radial-gradient(circle at 100% 0, transparent 19.5px, #3d5a1c 20px) }
+.sheet { position: absolute; top: 13%; width: 50%; height: 62%; object-fit: cover; background: #f4f6ec; border: 5px solid #f4f6ec; border-radius: 12px; box-shadow: 0 8px 20px #0007; transition: translate .45s cubic-bezier(.3, 1.4, .5, 1), rotate .45s }
+.s1 { left: 6%; rotate: -8deg }
+.s2 { right: 6%; rotate: 8deg }
+.s3 { left: 25%; top: 17% }
+.front { position: absolute; inset: 44% 0 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 20px; border-radius: 22px; background: linear-gradient(160deg, #b8ff55, #8fdc2c); color: #11140d; box-shadow: 0 -10px 24px #0005, inset 0 1px 0 #fff8; transform-origin: bottom; transition: transform .45s }
+.name { font-size: 1.25rem; font-weight: 600; line-height: 1.2 }
+.go { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #11140d; color: #b8ff55; font-size: 22px; transition: rotate .3s }
+.folder:hover .front, .folder:focus-visible .front { transform: rotateX(-22deg) }
+.folder:hover .s1, .folder:focus-visible .s1 { translate: -6% -14%; rotate: -12deg }
+.folder:hover .s2, .folder:focus-visible .s2 { translate: 6% -14%; rotate: 12deg }
+.folder:hover .s3, .folder:focus-visible .s3 { translate: 0 -20% }
+.folder:hover .go { rotate: -45deg }
+
+/* full screen view: open and close animation in CSS only */
+.view { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; background: #0e100b; color: #f4f6ec; overflow-y: auto; overscroll-behavior: contain;
+  opacity: 0; transform: translateY(60px) scale(.9);
+  transition: opacity .45s, transform .45s, overlay .45s allow-discrete, display .45s allow-discrete }
+.view:popover-open { opacity: 1; transform: none }
+@starting-style { .view:popover-open { opacity: 0; transform: translateY(60px) scale(.9) } }
+.bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: #0e100bee; border-bottom: 1px solid #262a1d }
+.bar > .pill { flex: none; min-height: 44px }
+.tabs { display: flex; gap: 8px; overflow-x: auto; margin-left: auto; scrollbar-width: none }
+.tab { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid #2c3022; border-radius: 99px; background: none; color: #b9bdae; font: 600 .9rem Urbanist, sans-serif; cursor: pointer }
+.tab[aria-current] { background: #1f2616; border-color: #a3f23b; color: #f4f6ec }
+.inner { max-width: 1000px; margin: auto; padding: 0 20px 64px }
+.hero { text-align: center; padding: 56px 16px 40px; background: radial-gradient(ellipse 60% 70% at 50% 0, #4a7a1288, transparent 75%) }
+.view h2 { font-size: clamp(2.6rem, 8vw, 4.8rem) }
+.hero p { max-width: 56ch; margin: 12px auto 20px; color: #cfd3c4; font-size: 1.05rem }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(45%, 280px), 1fr)); gap: 16px }
+.shot { display: flex; flex-direction: column; gap: 12px; text-align: left; color: inherit; font: inherit; padding: 12px; border: 1px solid #2c3022; border-radius: 20px; background: #171a12; cursor: zoom-in; transition: translate .3s, border-color .3s }
+.shot:hover, .shot:focus-visible { translate: 0 -6px; border-color: #a3f23b }
+/* counter on each design: 1 / 6, 2 / 6 ... */
+.shots { counter-reset: design }
+.shot { position: relative; counter-increment: design }
+.shot::after { content: counter(design) " / 6"; position: absolute; top: 20px; right: 20px; padding: 3px 10px; border-radius: 99px; background: #a3f23b; color: #111; font-size: .75rem; font-weight: 600 }
+.cap strong { display: block; font-size: 1rem }
+.cap span { display: block; margin-top: 4px; color: #b9bdae; font-size: .85rem; line-height: 1.45 }
+.shot img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 10px }
+.view:popover-open .shot { animation: rise .5s calc(.15s + var(--i) * 70ms) backwards }
+@keyframes rise { from { opacity: 0; transform: translateY(40px) } }
+.end { text-align: center; margin-top: 56px }
+.end p { font: italic 2rem 'Instrument Serif', serif; margin-bottom: 14px }
+.zoom { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; padding: 16px; background: #000e; color: #fff }
+.zoom:popover-open { display: flex; flex-direction: column; align-items: flex-end; gap: 12px }
+.zoom p { align-self: center; max-width: 60ch; text-align: center }
+.zoom img { width: 100%; flex: 1; min-height: 0; object-fit: contain }
+
+/* footer */
+.cta { text-align: center; padding: 110px 16px 100px; margin-top: 40px; background: radial-gradient(ellipse 75% 80% at 50% 0, #4a7a12, #0e100b 75%) }
+.cta h2 { font-size: clamp(2.4rem, 6vw, 4.4rem); font-weight: 400; line-height: 1.1 }
+.cta p { max-width: 600px; margin: 16px auto 52px }
+.touch { display: inline-flex; gap: 14px; padding: 14px 34px; border-radius: 99px; background: #a3f23b; color: #1a1d14; box-shadow: 0 0 0 10px #a3f23b40 }
+footer { overflow: hidden; padding-top: 24px }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding: 0 clamp(16px, 2.4vw, 46px) }
+.foot nav { display: flex; flex-wrap: wrap; gap: clamp(18px, 2vw, 38px) }
+.foot small { color: #8f9386 }
+.big { font: italic 400 clamp(8rem, 34vw, 44rem)/.8 'Instrument Serif', serif; text-align: center; margin-top: 40px; height: .68em; white-space: nowrap }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } * { transition: none !important } }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }
+</style>
+</head>
+<body>
+  <header class="w"><a class="pill" href="index.html">← Back</a><a class="pill lime" href="mailto:hello@example.com">Get in touch</a></header>
+
+  <section>
+    <div class="w">
+      <h1 class="h">Design that speaks for your brand</h1>
+      <p class="sub">From the first logo sketch to the final post, clean and consistent visuals.</p>
+      <a class="btn" href="#work">View all designs →</a>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="line"></div>
+      <div class="card"><img src="img/Branding_Logo/veltrix.jpg" alt=""><i><img src="img/Branding_Logo/veltrix.jpg" alt=""></i></div>
+      <div class="card"><img src="img/Brand_Identity_Design/brand1.png" alt=""><i><img src="img/Brand_Identity_Design/brand1.png" alt=""></i></div>
+      <div class="card"><img src="img/Poster_Flyear/metal.jpg" alt=""><i><img src="img/Poster_Flyear/metal.jpg" alt=""></i></div>
+      <div class="card"><img src="img/Social_Media_Post/velora.png" alt=""><i><img src="img/Social_Media_Post/velora.png" alt=""></i></div>
+      <div class="card"><img src="img/Branding_Logo/aspire.jpg" alt=""><i><img src="img/Branding_Logo/aspire.jpg" alt=""></i></div>
+      <div class="card"><img src="img/Brand_Identity_Design/brand2.png" alt=""><i><img src="img/Brand_Identity_Design/brand2.png" alt=""></i></div>
+      <div class="card"><img src="img/Poster_Flyear/living.png" alt=""><i><img src="img/Poster_Flyear/living.png" alt=""></i></div>
+      <div class="card"><img src="img/Social_Media_Post/cold_coffee.png" alt=""><i><img src="img/Social_Media_Post/cold_coffee.png" alt=""></i></div>
+      <div class="card"><img src="img/Branding_Logo/sundarvan.jpg" alt=""><i><img src="img/Branding_Logo/sundarvan.jpg" alt=""></i></div>
+      <div class="card"><img src="img/Brand_Identity_Design/brand3.png" alt=""><i><img src="img/Brand_Identity_Design/brand3.png" alt=""></i></div>
+      <div class="card"><img src="img/Poster_Flyear/gym_fit.png" alt=""><i><img src="img/Poster_Flyear/gym_fit.png" alt=""></i></div>
+      <div class="card"><img src="img/Social_Media_Post/sneakers.png" alt=""><i><img src="img/Social_Media_Post/sneakers.png" alt=""></i></div>
+    </div>
+    <div class="w feat">
+      <div><h3>Brand identity</h3><p>From your logo to your complete brand look.</p></div>
+      <div><h3>Posters &amp; social media</h3><p>Creatives that make people stop and look.</p></div>
+      <div><h3>Responsive websites</h3><p>Clean design on both mobile and desktop.</p></div>
+    </div>
+  </section>
+
+  <div class="w intro" id="work">
+    <h2 class="h">Explore my creative work</h2>
+    <p class="sub">Every folder holds a different side of my design practice, from logos and brand identities to print and social media. Open one to take a closer look.</p>
+  </div>
+
+  <section class="folders">
+    <button type="button" class="folder" popovertarget="logo">
+      <span class="art">
+        <span class="back-panel"></span>
+        <img class="sheet s1" src="img/Branding_Logo/aspire.jpg" alt="" loading="lazy"><img class="sheet s2" src="img/Branding_Logo/sundarvan.jpg" alt="" loading="lazy"><img class="sheet s3" src="img/Branding_Logo/veltrix.jpg" alt="" loading="lazy">
+        <span class="front"><span class="name">Branding Logo</span><span class="go">→</span></span>
+      </span>
+    </button>
+    <button type="button" class="folder" popovertarget="identity">
+      <span class="art">
+        <span class="back-panel"></span>
+        <img class="sheet s1" src="img/Brand_Identity_Design/brand2.png" alt="" loading="lazy"><img class="sheet s2" src="img/Brand_Identity_Design/brand3.png" alt="" loading="lazy"><img class="sheet s3" src="img/Brand_Identity_Design/brand1.png" alt="" loading="lazy">
+        <span class="front"><span class="name">Brand Identity Design</span><span class="go">→</span></span>
+      </span>
+    </button>
+    <button type="button" class="folder" popovertarget="posters">
+      <span class="art">
+        <span class="back-panel"></span>
+        <img class="sheet s1" src="img/Poster_Flyear/living.png" alt="" loading="lazy"><img class="sheet s2" src="img/Poster_Flyear/gym_fit.png" alt="" loading="lazy"><img class="sheet s3" src="img/Poster_Flyear/metal.jpg" alt="" loading="lazy">
+        <span class="front"><span class="name">Posters &amp; Flyers</span><span class="go">→</span></span>
+      </span>
+    </button>
+    <button type="button" class="folder" popovertarget="social">
+      <span class="art">
+        <span class="back-panel"></span>
+        <img class="sheet s1" src="img/Social_Media_Post/cold_coffee.png" alt="" loading="lazy"><img class="sheet s2" src="img/Social_Media_Post/sneakers.png" alt="" loading="lazy"><img class="sheet s3" src="img/Social_Media_Post/velora.png" alt="" loading="lazy">
+        <span class="front"><span class="name">Social Media Creatives</span><span class="go">→</span></span>
+      </span>
+    </button>
+  </section>
+
+  <!-- Branding Logo -->
+  <dialog class="view" id="logo" popover aria-label="Branding Logo">
+    <div class="bar">
+      <button type="button" class="pill lime" popovertarget="logo" popovertargetaction="hide" autofocus>← Back</button>
+      <nav class="tabs" aria-label="Folders">
+        <button type="button" class="tab" popovertarget="logo" popovertargetaction="show" aria-current="page">Branding Logo</button>
+        <button type="button" class="tab" popovertarget="identity" popovertargetaction="show">Brand Identity Design</button>
+        <button type="button" class="tab" popovertarget="posters" popovertargetaction="show">Posters &amp; Flyers</button>
+        <button type="button" class="tab" popovertarget="social" popovertargetaction="show">Social Media Creatives</button>
+      </nav>
+    </div>
+    <div class="inner">
+      <div class="hero">
+        <h2 class="h">Branding Logo</h2>
+        <p>Logos built to be simple, memorable and true to each business, working well on a signboard, a visiting card or a phone screen.</p>
+      </div>
+      <div class="shots">
+        <button type="button" class="shot" style="--i:0" popovertarget="zoom-logo" popovertargetaction="show"><img src="img/Branding_Logo/veltrix.jpg" alt="Veltrix Watches" loading="lazy"><span class="cap"><strong>Veltrix Watches</strong><span>A refined mark that gives a watch brand a sense of precision and class.</span></span></button>
+        <button type="button" class="shot" style="--i:1" popovertarget="zoom-logo" popovertargetaction="show"><img src="img/Branding_Logo/aspire.jpg" alt="Aspire Academy" loading="lazy"><span class="cap"><strong>Aspire Academy</strong><span>A confident education logo built around ambition and growth.</span></span></button>
+        <button type="button" class="shot" style="--i:2" popovertarget="zoom-logo" popovertargetaction="show"><img src="img/Branding_Logo/sundarvan.jpg" alt="Sundarvan" loading="lazy"><span class="cap"><strong>Sundarvan</strong><span>An elegant monogram with a calm, nature-inspired character.</span></span></button>
+        <button type="button" class="shot" style="--i:3" popovertarget="zoom-logo" popovertargetaction="show"><img src="img/Branding_Logo/ironx.jpg" alt="IronX" loading="lazy"><span class="cap"><strong>IronX</strong><span>A bold identity made to express strength and energy.</span></span></button>
+        <button type="button" class="shot" style="--i:4" popovertarget="zoom-logo" popovertargetaction="show"><img src="img/Branding_Logo/oradent.jpg" alt="Oradent" loading="lazy"><span class="cap"><strong>Oradent</strong><span>A clean, reassuring logo for a brand centred on dental care.</span></span></button>
+        <button type="button" class="shot" style="--i:5" popovertarget="zoom-logo" popovertargetaction="show"><img src="img/Branding_Logo/kiara.jpg" alt="Kiara" loading="lazy"><span class="cap"><strong>Kiara</strong><span>A graceful wordmark with a soft and memorable personality.</span></span></button>
+      </div>
+      <div class="end"><p>Like what you see?</p><a class="pill lime" href="mailto:hello@example.com">Start a project</a></div>
+    </div>
+    <div class="zoom" id="zoom-logo" popover>
+      <button type="button" class="pill lime" popovertarget="zoom-logo" popovertargetaction="hide">Close</button>
+      <img alt="">
+      <p></p>
+    </div>
+  </dialog>
+
+  <!-- Brand Identity Design -->
+  <dialog class="view" id="identity" popover aria-label="Brand Identity Design">
+    <div class="bar">
+      <button type="button" class="pill lime" popovertarget="identity" popovertargetaction="hide" autofocus>← Back</button>
+      <nav class="tabs" aria-label="Folders">
+        <button type="button" class="tab" popovertarget="logo" popovertargetaction="show">Branding Logo</button>
+        <button type="button" class="tab" popovertarget="identity" popovertargetaction="show" aria-current="page">Brand Identity Design</button>
+        <button type="button" class="tab" popovertarget="posters" popovertargetaction="show">Posters &amp; Flyers</button>
+        <button type="button" class="tab" popovertarget="social" popovertargetaction="show">Social Media Creatives</button>
+      </nav>
+    </div>
+    <div class="inner">
+      <div class="hero">
+        <h2 class="h">Brand Identity Design</h2>
+        <p>Identity systems where logo, colours, type and stationery come together so a brand looks consistent everywhere.</p>
+      </div>
+      <div class="shots">
+        <button type="button" class="shot" style="--i:0" popovertarget="zoom-identity" popovertargetaction="show"><img src="img/Brand_Identity_Design/brand1.png" alt="Identity Study 1" loading="lazy"><span class="cap"><strong>Identity Study 1</strong><span>One visual language carried across the brand’s everyday touchpoints.</span></span></button>
+        <button type="button" class="shot" style="--i:1" popovertarget="zoom-identity" popovertargetaction="show"><img src="img/Brand_Identity_Design/brand2.png" alt="Identity Study 2" loading="lazy"><span class="cap"><strong>Identity Study 2</strong><span>Colour and type working together to make the brand easy to recognise.</span></span></button>
+        <button type="button" class="shot" style="--i:2" popovertarget="zoom-identity" popovertargetaction="show"><img src="img/Brand_Identity_Design/brand3.png" alt="Identity Study 3" loading="lazy"><span class="cap"><strong>Identity Study 3</strong><span>A flexible system that stays consistent in print and on screen.</span></span></button>
+        <button type="button" class="shot" style="--i:3" popovertarget="zoom-identity" popovertargetaction="show"><img src="img/Brand_Identity_Design/brand4.png" alt="Identity Study 4" loading="lazy"><span class="cap"><strong>Identity Study 4</strong><span>Brand applications that show the logo at work in real settings.</span></span></button>
+        <button type="button" class="shot" style="--i:4" popovertarget="zoom-identity" popovertargetaction="show"><img src="img/Brand_Identity_Design/brand5.png" alt="Identity Study 5" loading="lazy"><span class="cap"><strong>Identity Study 5</strong><span>A coordinated set designed to look polished at every customer contact.</span></span></button>
+        <button type="button" class="shot" style="--i:5" popovertarget="zoom-identity" popovertargetaction="show"><img src="img/Brand_Identity_Design/brand6.png" alt="Identity Study 6" loading="lazy"><span class="cap"><strong>Identity Study 6</strong><span>Details that turn a single logo into a complete brand experience.</span></span></button>
+      </div>
+      <div class="end"><p>Like what you see?</p><a class="pill lime" href="mailto:hello@example.com">Start a project</a></div>
+    </div>
+    <div class="zoom" id="zoom-identity" popover>
+      <button type="button" class="pill lime" popovertarget="zoom-identity" popovertargetaction="hide">Close</button>
+      <img alt="">
+      <p></p>
+    </div>
+  </dialog>
+
+  <!-- Posters &amp; Flyers -->
+  <dialog class="view" id="posters" popover aria-label="Posters &amp; Flyers">
+    <div class="bar">
+      <button type="button" class="pill lime" popovertarget="posters" popovertargetaction="hide" autofocus>← Back</button>
+      <nav class="tabs" aria-label="Folders">
+        <button type="button" class="tab" popovertarget="logo" popovertargetaction="show">Branding Logo</button>
+        <button type="button" class="tab" popovertarget="identity" popovertargetaction="show">Brand Identity Design</button>
+        <button type="button" class="tab" popovertarget="posters" popovertargetaction="show" aria-current="page">Posters &amp; Flyers</button>
+        <button type="button" class="tab" popovertarget="social" popovertargetaction="show">Social Media Creatives</button>
+      </nav>
+    </div>
+    <div class="inner">
+      <div class="hero">
+        <h2 class="h">Posters &amp; Flyers</h2>
+        <p>Print designs for launches, offers and menus, laid out so the main message is read first.</p>
+      </div>
+      <div class="shots">
+        <button type="button" class="shot" style="--i:0" popovertarget="zoom-posters" popovertargetaction="show"><img src="img/Poster_Flyear/metal.jpg" alt="Preethi Metal Creations" loading="lazy"><span class="cap"><strong>Preethi Metal Creations</strong><span>A rich promotional design that puts craftsmanship at the centre.</span></span></button>
+        <button type="button" class="shot" style="--i:1" popovertarget="zoom-posters" popovertargetaction="show"><img src="img/Poster_Flyear/living.png" alt="Luxury Living" loading="lazy"><span class="cap"><strong>Luxury Living</strong><span>A property creative that invites people to picture their next home.</span></span></button>
+        <button type="button" class="shot" style="--i:2" popovertarget="zoom-posters" popovertargetaction="show"><img src="img/Poster_Flyear/gym_fit.png" alt="Gym Fit" loading="lazy"><span class="cap"><strong>Gym Fit</strong><span>A high-energy flyer designed to turn motivation into membership.</span></span></button>
+        <button type="button" class="shot" style="--i:3" popovertarget="zoom-posters" popovertargetaction="show"><img src="img/Poster_Flyear/jewelry.png" alt="Jewellery Promotion" loading="lazy"><span class="cap"><strong>Jewellery Promotion</strong><span>An elegant layout that lets the pieces take the spotlight.</span></span></button>
+        <button type="button" class="shot" style="--i:4" popovertarget="zoom-posters" popovertargetaction="show"><img src="img/Poster_Flyear/now_open.jpg" alt="Now Open" loading="lazy"><span class="cap"><strong>Now Open</strong><span>A launch announcement made to be noticed and understood quickly.</span></span></button>
+        <button type="button" class="shot" style="--i:5" popovertarget="zoom-posters" popovertargetaction="show"><img src="img/Poster_Flyear/Menu.jpg" alt="Menu Design" loading="lazy"><span class="cap"><strong>Menu Design</strong><span>A well-ordered menu that makes choosing simple.</span></span></button>
+      </div>
+      <div class="end"><p>Like what you see?</p><a class="pill lime" href="mailto:hello@example.com">Start a project</a></div>
+    </div>
+    <div class="zoom" id="zoom-posters" popover>
+      <button type="button" class="pill lime" popovertarget="zoom-posters" popovertargetaction="hide">Close</button>
+      <img alt="">
+      <p></p>
+    </div>
+  </dialog>
+
+  <!-- Social Media Creatives -->
+  <dialog class="view" id="social" popover aria-label="Social Media Creatives">
+    <div class="bar">
+      <button type="button" class="pill lime" popovertarget="social" popovertargetaction="hide" autofocus>← Back</button>
+      <nav class="tabs" aria-label="Folders">
+        <button type="button" class="tab" popovertarget="logo" popovertargetaction="show">Branding Logo</button>
+        <button type="button" class="tab" popovertarget="identity" popovertargetaction="show">Brand Identity Design</button>
+        <button type="button" class="tab" popovertarget="posters" popovertargetaction="show">Posters &amp; Flyers</button>
+        <button type="button" class="tab" popovertarget="social" popovertargetaction="show" aria-current="page">Social Media Creatives</button>
+      </nav>
+    </div>
+    <div class="inner">
+      <div class="hero">
+        <h2 class="h">Social Media Creatives</h2>
+        <p>Scroll-stopping posts for products, food, fitness and events that keep each brand recognisable.</p>
+      </div>
+      <div class="shots">
+        <button type="button" class="shot" style="--i:0" popovertarget="zoom-social" popovertargetaction="show"><img src="img/Social_Media_Post/velora.png" alt="Velora" loading="lazy"><span class="cap"><strong>Velora</strong><span>A polished post that gives the product a premium presence.</span></span></button>
+        <button type="button" class="shot" style="--i:1" popovertarget="zoom-social" popovertargetaction="show"><img src="img/Social_Media_Post/cold_coffee.png" alt="Cold Coffee" loading="lazy"><span class="cap"><strong>Cold Coffee</strong><span>A refreshing creative made to spark an instant craving.</span></span></button>
+        <button type="button" class="shot" style="--i:2" popovertarget="zoom-social" popovertargetaction="show"><img src="img/Social_Media_Post/sneakers.png" alt="Sneaker Drop" loading="lazy"><span class="cap"><strong>Sneaker Drop</strong><span>A dynamic product post with street-style attitude.</span></span></button>
+        <button type="button" class="shot" style="--i:3" popovertarget="zoom-social" popovertargetaction="show"><img src="img/Social_Media_Post/hot_dog.jpg" alt="Hot Dog Special" loading="lazy"><span class="cap"><strong>Hot Dog Special</strong><span>A lively food promotion that puts appetite first.</span></span></button>
+        <button type="button" class="shot" style="--i:4" popovertarget="zoom-social" popovertargetaction="show"><img src="img/Social_Media_Post/gym.png" alt="Fitness Push" loading="lazy"><span class="cap"><strong>Fitness Push</strong><span>A punchy post that nudges followers to start training.</span></span></button>
+        <button type="button" class="shot" style="--i:5" popovertarget="zoom-social" popovertargetaction="show"><img src="img/Social_Media_Post/party.png" alt="Party Night" loading="lazy"><span class="cap"><strong>Party Night</strong><span>A vibrant event creative that sets the mood before the night begins.</span></span></button>
+      </div>
+      <div class="end"><p>Like what you see?</p><a class="pill lime" href="mailto:hello@example.com">Start a project</a></div>
+    </div>
+    <div class="zoom" id="zoom-social" popover>
+      <button type="button" class="pill lime" popovertarget="zoom-social" popovertargetaction="hide">Close</button>
+      <img alt="">
+      <p></p>
+    </div>
+  </dialog>
+
+  <section class="cta">
+    <h2>Let’s Make It Happen</h2>
+    <p>always open to new opportunities, collaborations, and creative challenges. Let’s work together to bring your ideas to life</p>
+    <a class="touch" href="mailto:hello@example.com"><span>→</span> Get In Touch</a>
+  </section>
+  <footer>
+    <div class="foot">
+      <nav><a href="index.html#top">Home</a><a href="index.html#about">About</a><a href="index.html#selected">Portfolio</a><a href="#">Blog</a><a href="index.html#contact">Contact</a></nav>
+      <small>© 2026 Vansh. All rights reserved.</small>
+    </div>
+    <div class="big" aria-hidden="true">Vansh</div>
+  </footer>
+
+  <script>
+    // Show the clicked design in the zoom view
+    document.querySelectorAll('.shot').forEach(shot => shot.addEventListener('click', () => {
+      const big = shot.closest('.view').querySelector('.zoom img');
+      const img = shot.firstElementChild;
+      big.src = img.src;
+      big.alt = img.alt;
+      shot.closest('.view').querySelector('.zoom p').textContent = shot.querySelector('.cap span').textContent;
+    }));
+
+    // Switching folders: close the current one first, so Back returns to the page
+    document.querySelectorAll('.tab').forEach(tab => tab.addEventListener('click', e => {
+      e.preventDefault();
+      const now = tab.closest('.view'), next = document.getElementById(tab.getAttribute('popovertarget'));
+      if (now === next) return;
+      now.hidePopover();
+      next.showPopover();
+      next.scrollTop = 0;
+    }));
+
+    // Curved carousel
+    const stage = document.getElementById('stage');
+    const slides = [...stage.querySelectorAll('.card')];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let pos = 0, last = 0;
+    function move(now) {
+      const half = stage.clientWidth / 2, w = slides[0].offsetWidth, gap = w * 1.12, total = gap * slides.length;
+      if (!still) pos += Math.min(now - last, 50) * .035;
+      last = now;
+      slides.forEach((c, i) => {
+        const x = (((i * gap - pos) % total) + total) % total - total / 2;
+        const n = Math.max(-1.3, Math.min(1.3, x / half));
+        c.style.transform = `translateX(${x - w / 2}px) perspective(700px) rotateY(${-n * 32}deg) scale(${.82 + n * n * .3})`;
+        const cut = Math.max(0, Math.min(100, (w / 2 - x) / w * 100));
+        c.lastElementChild.style.clipPath = `inset(0 ${100 - cut}% 0 0)`;
+      });
+      if (!still) requestAnimationFrame(move);
+    }
+    requestAnimationFrame(move);
+    if (still) addEventListener('resize', () => requestAnimationFrame(move));
+  </script>
+</body>
+</html>
