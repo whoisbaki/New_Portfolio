@@ -2627,6 +2627,27 @@
                     box-shadow: 0 0 0 17px #a3f23b1f
                 }
             }
+        
+        @media (max-width: 767px) {
+            .show {
+                grid-template-columns: 1fr;
+                height: auto;
+                font-size: 10px;
+                gap: 16px;
+                padding: 14px;
+            }
+
+            .col {
+                gap: 16px;
+            }
+
+            .show::before,
+            .show::after,
+            .chip,
+            .ic {
+                display: none;
+            }
+        }
 
     </style>
     <script>(function () { var r = document.documentElement, t = 'dark'; try { t = localStorage.getItem('theme') === 'light' ? 'light' : 'dark' } catch (e) { } r.setAttribute('data-theme', t); r.classList.add('loading') })()</script>
